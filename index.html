@@ -1,0 +1,1200 @@
+<?php
+$administrador = "Alejandra Ramirez";
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Dashboard Veterinario</title>
+
+<link rel="stylesheet"
+href="https://www.w3schools.com/w3css/4/w3.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="css/estilos.css">
+
+</head>
+
+<script>
+
+function ocultarMenu(){
+
+    var menu=document.querySelector(".sidebar");
+    var contenido=document.querySelector(".contenido");
+
+    if(menu.style.left=="-270px"){
+
+        menu.style.left="0px";
+        contenido.style.marginLeft="290px";
+
+    }else{
+
+        menu.style.left="-270px";
+        contenido.style.marginLeft="20px";
+
+    }
+
+}
+
+</script>
+
+<button id="btnMenu" onclick="ocultarMenu()">
+    ☰
+</button>
+
+<body class="w3-light-grey">
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="w3-sidebar w3-bar-block w3-card w3-blue" style="width:270px;">
+
+<div class="w3-center w3-padding">
+
+<img src="img/logo.png" class="logo">
+
+<h3>Veterinaria San Francisco</h3>
+
+<p><b>Administrador</b></p>
+
+<p><?php echo $administrador; ?></p>
+
+<hr>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<button class="w3-button w3-block w3-left-align w3-hover-blue"
+onclick="mostrar('inicio')">
+
+<i class="fa fa-home"></i>
+
+Inicio
+
+</button>
+
+<!-- ================= MASCOTAS ================= -->
+
+<button class="w3-button w3-block w3-left-align w3-hover-blue"
+onclick="toggleMenu('menuMascotas')">
+
+<i class="fa-solid fa-dog"></i>
+
+Mascotas
+
+<i class="fa fa-caret-down w3-right"></i>
+
+</button>
+
+<div id="menuMascotas" class="w3-hide">
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('listaMascotas')">
+
+Lista de Mascotas
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('registroPacientes')">
+
+Registro de Pacientes
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('actualizarMascota')">
+
+Actualizar Datos
+
+</button>
+
+</div>
+
+<!-- ================= CIRUGIAS ================= -->
+
+<button class="w3-button w3-block w3-left-align w3-hover-blue"
+onclick="toggleMenu('menuCirugias')">
+
+<i class="fa-solid fa-syringe"></i>
+
+Cirugías
+
+<i class="fa fa-caret-down w3-right"></i>
+
+</button>
+
+<div id="menuCirugias" class="w3-hide">
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('calendario')">
+
+Calendario
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('programarCirugia')">
+
+Programar Cirugía
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('seguimiento')">
+
+Seguimiento
+
+</button>
+
+</div>
+
+<!-- ================= VACUNACION ================= -->
+
+<button class="w3-button w3-block w3-left-align w3-hover-blue"
+onclick="toggleMenu('menuVacunas')">
+
+<i class="fa-solid fa-shield-dog"></i>
+
+Vacunación
+
+<i class="fa fa-caret-down w3-right"></i>
+
+</button>
+
+<div id="menuVacunas" class="w3-hide">
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('historialVacunas')">
+
+Historial
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('registrarVacuna')">
+
+Registrar Vacuna
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('proximasVacunas')">
+
+Próximas Vacunas
+
+</button>
+
+</div>
+
+<!-- ================= FARMACIA ================= -->
+
+<button class="w3-button w3-block w3-left-align w3-hover-blue"
+onclick="toggleMenu('menuFarmacia')">
+
+<i class="fa-solid fa-capsules"></i>
+
+Farmacia
+
+<i class="fa fa-caret-down w3-right"></i>
+
+</button>
+
+<div id="menuFarmacia" class="w3-hide">
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('inventario')">
+
+Inventario
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('entradaMedicamentos')">
+
+Entrada Medicamentos
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('vencer')">
+
+Medicamentos por Vencer
+
+</button>
+
+</div>
+
+<!-- ================= FACTURACION ================= -->
+
+<button class="w3-button w3-block w3-left-align w3-hover-blue"
+onclick="toggleMenu('menuFacturas')">
+
+<i class="fa-solid fa-file-invoice-dollar"></i>
+
+Facturación
+
+<i class="fa fa-caret-down w3-right"></i>
+
+</button>
+
+<div id="menuFacturas" class="w3-hide">
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('nuevaFactura')">
+
+Nueva Factura
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('historialFacturas')">
+
+Historial
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('pagos')">
+
+Pagos Pendientes
+
+</button>
+
+</div>
+
+<!-- ================= CONFIGURACION ================= -->
+
+<button class="w3-button w3-block w3-left-align w3-hover-blue"
+onclick="toggleMenu('menuConfig')">
+
+<i class="fa-solid fa-gears"></i>
+
+Configuración
+
+<i class="fa fa-caret-down w3-right"></i>
+
+</button>
+
+<div id="menuConfig" class="w3-hide">
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('datosClinica')">
+
+Datos Clínica
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('usuarios')">
+
+Usuarios
+
+</button>
+
+<button class="w3-button w3-bar-item w3-hover-blue"
+onclick="mostrar('salir')">
+
+Cerrar Sesión
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ================= CONTENIDO ================= -->
+
+<div style="margin-left:290px;padding:20px;">
+
+<div id="contenido">
+
+<!-- Aquí aparecerán todas las secciones -->
+
+</div>
+
+</div>
+
+<script>
+
+function toggleMenu(id){
+
+var x=document.getElementById(id);
+
+if(x.className.indexOf("w3-show")==-1){
+
+x.className+=" w3-show";
+
+}else{
+
+x.className=x.className.replace(" w3-show","");
+
+}
+
+}
+
+function mostrar(id){
+
+var secciones=document.getElementsByClassName("seccion");
+
+for(var i=0;i<secciones.length;i++){
+
+secciones[i].style.display="none";
+
+}
+
+document.getElementById(id).style.display="block";
+
+}
+
+</script>
+
+<!-- ======================= INICIO ======================= -->
+
+<div id="inicio" class="seccion">
+
+    <h2 class="w3-text-blue">
+        <i class="fa fa-home"></i> Dashboard Administrativo
+    </h2>
+
+    <div class="w3-row-padding">
+
+        <div class="w3-quarter">
+            <div class="w3-card w3-green w3-padding w3-center">
+                <i class="fa-solid fa-dog fa-3x"></i>
+                <h3>120</h3>
+                <p>Mascotas Registradas</p>
+            </div>
+        </div>
+
+        <div class="w3-quarter">
+            <div class="w3-card w3-blue w3-padding w3-center">
+                <i class="fa-solid fa-syringe fa-3x"></i>
+                <h3>18</h3>
+                <p>Cirugías</p>
+            </div>
+        </div>
+
+        <div class="w3-quarter">
+            <div class="w3-card w3-orange w3-padding w3-center">
+                <i class="fa-solid fa-capsules fa-3x"></i>
+                <h3>245</h3>
+                <p>Medicamentos</p>
+            </div>
+        </div>
+
+        <div class="w3-quarter">
+            <div class="w3-card w3-red w3-padding w3-center">
+                <i class="fa-solid fa-file-invoice-dollar fa-3x"></i>
+                <h3>15</h3>
+                <p>Facturas Pendientes</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ======================= REGISTRO PACIENTES ======================= -->
+
+<div id="registroPacientes" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+<i class="fa-solid fa-paw"></i>
+
+Registro de Pacientes
+
+</h2>
+
+<div class="w3-card w3-white w3-padding">
+
+<form>
+
+<div class="w3-row-padding">
+
+<div class="w3-half">
+
+<label>Nombre de la Mascota</label>
+
+<input class="w3-input w3-border" type="text">
+
+</div>
+
+<div class="w3-half">
+
+<label>Especie</label>
+
+<input class="w3-input w3-border" type="text">
+
+</div>
+
+</div>
+
+<br>
+
+<div class="w3-row-padding">
+
+<div class="w3-half">
+
+<label>Raza</label>
+
+<input class="w3-input w3-border" type="text">
+
+</div>
+
+<div class="w3-half">
+
+<label>Peso</label>
+
+<input class="w3-input w3-border" type="number">
+
+</div>
+
+</div>
+
+<br>
+
+<div class="w3-row-padding">
+
+<div class="w3-half">
+
+<label>DNI del Propietario</label>
+
+<input class="w3-input w3-border" type="text">
+
+</div>
+
+</div>
+
+<br>
+
+<div class="w3-row-padding">
+
+<label>Alergias / Observaciones</label>
+
+<textarea class="w3-input w3-border w3-textarea"
+rows="5"></textarea>
+
+</div>
+
+<br>
+
+<button class="w3-button w3-green">
+
+<i class="fa fa-save"></i>
+
+Guardar
+
+</button>
+
+<button type="reset" class="w3-button w3-red">
+
+<i class="fa fa-trash"></i>
+
+Limpiar
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- ======================= LISTA MASCOTAS ======================= -->
+
+<div id="listaMascotas" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Lista de Mascotas
+
+</h2>
+
+<table class="w3-table-all">
+
+<tr class="w3-blue">
+
+<th>ID</th>
+
+<th>Nombre</th>
+
+<th>Especie</th>
+
+<th>Raza</th>
+
+<th>Peso</th>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>Max</td>
+
+<td>Perro</td>
+
+<td>Labrador</td>
+
+<td>25 Kg</td>
+
+</tr>
+
+<tr>
+
+<td>2</td>
+
+<td>Luna</td>
+
+<td>Gato</td>
+
+<td>Persa</td>
+
+<td>5 Kg</td>
+
+</tr>
+
+<tr>
+
+<td>3</td>
+
+<td>Rocky</td>
+
+<td>Perro</td>
+
+<td>Pastor Alemán</td>
+
+<td>30 Kg</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- ======================= ACTUALIZAR ======================= -->
+
+<div id="actualizarMascota" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Actualizar Datos de Mascota
+
+</h2>
+
+<div class="w3-card w3-white w3-padding">
+
+<form>
+
+<label>ID Mascota</label>
+
+<input class="w3-input w3-border" type="text">
+
+<br>
+
+<label>Nuevo Peso</label>
+
+<input class="w3-input w3-border" type="number">
+
+<br>
+
+<label>Nueva Observación</label>
+
+<textarea class="w3-input w3-border w3-textarea"></textarea>
+
+<br>
+
+<button class="w3-button w3-blue">
+
+Actualizar
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- ======================= CALENDARIO DE CIRUGÍAS ======================= -->
+
+<div id="calendario" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+<i class="fa-solid fa-calendar-days"></i>
+Calendario de Cirugías
+</h2>
+
+<table class="w3-table-all">
+
+<tr class="w3-blue">
+<th>Fecha</th>
+<th>Mascota</th>
+<th>Veterinario</th>
+<th>Estado</th>
+</tr>
+
+<tr>
+<td>15/07/2026</td>
+<td>Max</td>
+<td>Dr. Carlos López</td>
+<td>Pendiente</td>
+</tr>
+
+<tr>
+<td>18/07/2026</td>
+<td>Luna</td>
+<td>Dra. Ana Flores</td>
+<td>Confirmada</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- ======================= PROGRAMAR CIRUGÍA ======================= -->
+
+<div id="programarCirugia" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+Programar Cirugía
+</h2>
+
+<div class="w3-card w3-padding w3-white">
+
+<label>Nombre Mascota</label>
+<input class="w3-input w3-border">
+
+<br>
+
+<label>Tipo de Cirugía</label>
+<input class="w3-input w3-border">
+
+<br>
+
+<label>Fecha</label>
+<input type="date" class="w3-input w3-border">
+
+<br>
+
+<button class="w3-button w3-green">
+
+Guardar Programación
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ======================= SEGUIMIENTO ======================= -->
+
+<div id="seguimiento" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Seguimiento Postoperatorio
+
+</h2>
+
+<div class="w3-card w3-padding w3-white">
+
+<textarea class="w3-input w3-border w3-textarea"
+rows="8"
+placeholder="Escriba la evolución del paciente..."></textarea>
+
+<br>
+
+<button class="w3-button w3-blue">
+
+Guardar Seguimiento
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ======================= HISTORIAL VACUNAS ======================= -->
+
+<div id="historialVacunas" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Historial de Vacunación
+
+</h2>
+
+<table class="w3-table-all">
+
+<tr class="w3-green">
+
+<th>Mascota</th>
+
+<th>Vacuna</th>
+
+<th>Fecha</th>
+
+</tr>
+
+<tr>
+
+<td>Max</td>
+
+<td>Rabia</td>
+
+<td>10/03/2026</td>
+
+</tr>
+
+<tr>
+
+<td>Luna</td>
+
+<td>Triple Felina</td>
+
+<td>20/04/2026</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<!-- ======================= REGISTRAR VACUNA ======================= -->
+
+<div id="registrarVacuna" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Registrar Nueva Vacuna
+
+</h2>
+
+<div class="w3-card w3-padding">
+
+<label>Mascota</label>
+
+<input class="w3-input w3-border">
+
+<br>
+
+<label>Vacuna</label>
+
+<input class="w3-input w3-border">
+
+<br>
+
+<label>Fecha</label>
+
+<input type="date" class="w3-input w3-border">
+
+<br>
+
+<button class="w3-button w3-green">
+
+Registrar
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ======================= PRÓXIMAS VACUNAS ======================= -->
+
+<div id="proximasVacunas" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Próximas Vacunas
+
+</h2>
+
+<ul class="w3-ul w3-card">
+
+<li>Max - 20 Julio 2026</li>
+
+<li>Luna - 02 Agosto 2026</li>
+
+<li>Rocky - 10 Agosto 2026</li>
+
+</ul>
+
+</div>
+
+
+
+<!-- ======================= INVENTARIO ======================= -->
+
+<div id="inventario" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Inventario de Farmacia
+
+</h2>
+
+<table class="w3-table-all">
+
+<tr class="w3-orange">
+
+<th>Medicamento</th>
+
+<th>Existencia</th>
+
+</tr>
+
+<tr>
+
+<td>Amoxicilina</td>
+
+<td>50</td>
+
+</tr>
+
+<tr>
+
+<td>Vitaminas</td>
+
+<td>120</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<!-- ======================= ENTRADA MEDICAMENTOS ======================= -->
+
+<div id="entradaMedicamentos" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Entrada de Medicamentos
+
+</h2>
+
+<div class="w3-card w3-padding">
+
+<label>Medicamento</label>
+
+<input class="w3-input w3-border">
+
+<br>
+
+<label>Cantidad</label>
+
+<input type="number" class="w3-input w3-border">
+
+<br>
+
+<button class="w3-button w3-green">
+
+Guardar
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ======================= MEDICAMENTOS POR VENCER ======================= -->
+
+<div id="vencer" class="seccion" style="display:none;">
+
+<h2 class="w3-text-red">
+
+Medicamentos por Vencer
+
+</h2>
+
+<ul class="w3-ul w3-card">
+
+<li>Paracetamol - vence 15/08/2026</li>
+
+<li>Ibuprofeno - vence 30/08/2026</li>
+
+</ul>
+
+</div>
+
+
+
+<!-- ======================= NUEVA FACTURA ======================= -->
+
+<div id="nuevaFactura" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Nueva Factura
+
+</h2>
+
+<div class="w3-card w3-padding">
+
+<label>Cliente</label>
+
+<input class="w3-input w3-border">
+
+<br>
+
+<label>Total</label>
+
+<input type="number" class="w3-input w3-border">
+
+<br>
+
+<button class="w3-button w3-green">
+
+Generar Factura
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ======================= HISTORIAL FACTURAS ======================= -->
+
+<div id="historialFacturas" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Historial de Facturas
+
+</h2>
+
+<table class="w3-table-all">
+
+<tr class="w3-blue">
+
+<th>No.</th>
+
+<th>Cliente</th>
+
+<th>Total</th>
+
+</tr>
+
+<tr>
+
+<td>001</td>
+
+<td>Juan Pérez</td>
+
+<td>L.2,500</td>
+
+</tr>
+
+<tr>
+
+<td>002</td>
+
+<td>María López</td>
+
+<td>L.1,800</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<!-- ======================= PAGOS ======================= -->
+
+<div id="pagos" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Pagos Pendientes
+
+</h2>
+
+<ul class="w3-ul w3-card">
+
+<li>Factura 005 - L.950</li>
+
+<li>Factura 009 - L.1,250</li>
+
+</ul>
+
+</div>
+
+
+
+<!-- ======================= DATOS CLÍNICA ======================= -->
+
+<div id="datosClinica" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Datos de la Clínica
+
+</h2>
+
+<div class="w3-card w3-padding">
+
+<p><b>Nombre:</b> Veterinaria San Francisco</p>
+
+<p><b>Dirección:</b> Comayagua, Honduras</p>
+
+<p><b>Teléfono:</b> 2772-0000</p>
+
+<p><b>Email:</b> info@vetsanfrancisco.com</p>
+
+</div>
+
+</div>
+
+
+
+<!-- ======================= USUARIOS ======================= -->
+
+<div id="usuarios" class="seccion" style="display:none;">
+
+<h2 class="w3-text-blue">
+
+Usuarios del Sistema
+
+</h2>
+
+<table class="w3-table-all">
+
+<tr class="w3-green">
+
+<th>Usuario</th>
+
+<th>Rol</th>
+
+</tr>
+
+<tr>
+
+<td>Fatima Aguilar</td>
+
+<td>Administrador</td>
+
+</tr>
+
+<tr>
+
+<td>Carlos López</td>
+
+<td>Veterinario</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<!-- ======================= CERRAR SESIÓN ======================= -->
+
+<div id="salir" class="seccion" style="display:none;">
+
+<div class="w3-panel w3-red w3-card">
+
+<h2>Sesión Finalizada</h2>
+
+<p>Gracias por utilizar el Sistema Veterinario.</p>
+
+<button class="w3-button w3-black"
+onclick="mostrar('inicio')">
+
+Volver al Inicio
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+//===========================
+// ABRIR Y CERRAR SUBMENÚS
+//===========================
+
+function toggleMenu(id){
+
+    var menu=document.getElementById(id);
+
+    if(menu.className.indexOf("w3-show")==-1){
+
+        menu.className+=" w3-show";
+
+    }else{
+
+        menu.className=menu.className.replace(" w3-show","");
+
+    }
+
+}
+
+
+
+//===========================
+// CAMBIAR CONTENIDO
+//===========================
+
+function mostrar(id){
+
+    var paginas=document.getElementsByClassName("seccion");
+
+    for(var i=0;i<paginas.length;i++){
+
+        paginas[i].style.display="none";
+
+    }
+
+    document.getElementById(id).style.display="block";
+
+}
+
+
+
+//===========================
+// MOSTRAR EL DASHBOARD AL
+// ABRIR EL SISTEMA
+//===========================
+
+window.onload=function(){
+
+    mostrar("inicio");
+
+}
+
+</script>
+
+</body>
+</html>
